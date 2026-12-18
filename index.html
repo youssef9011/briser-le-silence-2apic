@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exposé Scolaire — BRISER LE SILENCE : LE HARCÈLEMENT SCOLAIRE</title>
+<!-- Google Fonts: Oswald (Bold Uppercase Condensed Display) & Plus Jakarta Sans (Clean Editorial Body) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              alabaster: '#F7F6F2',
+              obsidian: '#121212',
+              taupe: {
+                600: '#6E5E50',
+                500: '#8C7A6B',
+                400: '#A69586',
+                200: '#D8CFC6',
+                100: '#EFECE6',
+              },
+              borderline: '#D8D5CD'
+            },
+            fontFamily: {
+              display: ['"Oswald"', 'Impact', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+<style>
+    :root {
+      --bg-alabaster: #F7F6F2;
+      --ink-obsidian: #121212;
+      --surface-white: #FFFFFF;
+      --accent-taupe: #8C7A6B;
+      --accent-taupe-dark: #6E5E50;
+      --border-crisp: #D8D5CD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    html.classroom-mode {
+      font-size: 19px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-display {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Architectural 1px Borders & Offset Shadows */
+    .editorial-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-crisp);
+      box-shadow: 6px 6px 0px rgba(18, 18, 18, 0.9);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .editorial-card-soft {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-crisp);
+      box-shadow: 4px 4px 0px var(--accent-taupe);
+    }
+
+    .editorial-hero-bg {
+      background-color: var(--surface-white);
+      background-image:
+        radial-gradient(circle at 88% 15%, rgba(140, 122, 107, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(18, 18, 18, 0.05) 0%, transparent 40%);
+    }
+
+    /* Subtle Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Tabs & Pills */
+    .axis-tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .axis-tab-btn.active {
+      background-color: var(--ink-obsidian);
+      color: var(--surface-white);
+      border-color: var(--ink-obsidian);
+    }
+
+    :focus-visible { outline: 3px solid #8C7A6B; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Print Styles */
+    @media print {
+      #top-navbar,
+      #customize-modal,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      section { break-inside: auto; }
+      .editorial-card, .editorial-card-soft, .debate-answer, li { break-inside: avoid; }
+      h1, h2, h3, h4 { break-after: avoid; }
+      a { color: #000 !important; text-decoration: none !important; }
+      @page { margin: 14mm; }
+      .editorial-card,
+      .editorial-card-soft {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8C7A6B]/30 selection:text-[#121212]">
+<!-- ===================================================================== -->
+<!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+<!-- ===================================================================== -->
+<nav class="sticky top-0 z-40 bg-[#121212]/95 backdrop-blur-md text-[#F7F6F2] border-b border-white/15" id="top-navbar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+<!-- Brand / Monograph Badge -->
+<a class="flex items-center gap-3 min-w-0 group" href="#page-de-garde">
+<span class="w-9 h-9 rounded-lg bg-[#FFFFFF] text-[#121212] font-display font-bold text-lg flex items-center justify-center shrink-0">
+          00
+        </span>
+<div class="min-w-0">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586] font-semibold truncate">
+            Sensibilisation &amp; Prévention
+          </p>
+<p class="font-display text-sm sm:text-base uppercase tracking-wide text-[#FFFFFF] truncate max-w-[170px] sm:max-w-[260px]" id="nav-project-title">BRISER LE SILENCE</p>
+</div>
+</a>
+<!-- Desktop Section Links -->
+<div class="hidden lg:flex items-center gap-1 text-xs font-semibold uppercase tracking-wider">
+<a class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors" href="#page-de-garde">Page de Garde</a>
+<a class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors" href="#introduction">Introduction</a>
+<a class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors" href="#les-5-axes">Les 5 Axes</a>
+<a class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors" href="#ateliers-interactifs">Ateliers Interactifs</a>
+<a class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors" href="#bilan-debat">Bilan &amp; Débat</a>
+</div>
+<!-- Controls: Mode Classe, Imprimer, Personnaliser -->
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-2 rounded-lg text-xs font-semibold border border-white/25 bg-[#1E1E1E] text-[#F7F6F2] hover:border-[#8C7A6B] transition-all flex items-center gap-1.5" id="btn-classroom-mode" title="Agrandir le texte pour la projection en classe" type="button">
+<svg class="w-4 h-4 text-[#A69586]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line>
+</svg>
+<span class="hidden sm:inline" id="classroom-mode-label">Mode Classe</span>
+</button>
+<button class="px-3 py-2 rounded-lg text-xs font-semibold border border-white/25 bg-[#1E1E1E] text-[#F7F6F2] hover:border-[#8C7A6B] transition-all flex items-center gap-1.5" id="btn-print" title="Imprimer ou enregistrer en PDF" type="button">
+<svg class="w-4 h-4 text-[#A69586]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect height="8" width="12" x="6" y="14"></rect>
+</svg>
+<span class="hidden md:inline">Imprimer</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#121212] hover:bg-[#8C7A6B] hover:text-[#FFFFFF] transition-all flex items-center gap-1.5" id="btn-open-customize" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M12 20h9"></path>
+<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+</svg>
+<span>Personnaliser</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- ===================================================================== -->
+<!-- 2. COVER PAGE ("PAGE DE GARDE") — MOROCCAN CURRICULUM & MONOCHROME    -->
+<!-- ===================================================================== -->
+<header class="py-8 sm:py-14 px-4 sm:px-6" id="page-de-garde">
+<div class="max-w-6xl mx-auto rounded-2xl editorial-hero-bg editorial-card overflow-hidden">
+<!-- Official Moroccan Institutional Header -->
+<div class="bg-[#121212] text-[#F7F6F2] px-5 sm:px-10 py-5 border-b border-[#121212] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+<div class="flex items-center gap-3.5">
+<!-- Moroccan Geometric 5-Pointed Star Emblem SVG -->
+<div class="w-11 h-11 rounded-xl border border-[#8C7A6B] bg-[#1D1D1D] flex items-center justify-center shrink-0">
+<svg class="w-6 h-6 text-[#FFFFFF]" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</div>
+<div>
+<p class="text-[11px] uppercase tracking-[0.22em] text-[#A69586] font-bold">Royaume du Maroc</p>
+<p class="text-xs sm:text-sm font-semibold text-[#FFFFFF]">Ministère de l'Éducation Nationale, du Préscolaire et des Sports</p>
+<p class="text-xs text-[#D8CFC6] mt-0.5" id="display-school">Établissement à préciser — Tanger</p>
+</div>
+</div>
+<div class="px-4 py-2 rounded-xl border border-white/20 bg-[#1D1D1D] text-center shrink-0">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586]">Année Scolaire</p>
+<p class="font-display text-base font-bold text-[#FFFFFF]" id="display-year">2026–2027</p>
+</div>
+</div>
+<!-- Editorial Split Hero Banner -->
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<!-- Left 8 Cols: Exact Presentation Titles & Editable Metadata -->
+<div class="lg:col-span-8 p-6 sm:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#D8D5CD]">
+<div>
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-6">
+<span class="w-2 h-2 rounded-full bg-[#8C7A6B]"></span>
+<span>COMPRENDRE LE HARCÈLEMENT • SOUTENIR • AGIR</span>
+</div>
+<h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase text-[#121212] leading-[0.98] tracking-tight" id="display-title">BRISER LE SILENCE</h1>
+<p class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-[#8C7A6B] mt-2 tracking-tight" id="display-subtitle">LE HARCÈLEMENT SCOLAIRE : DU POINT DE VUE DE LA PERSONNE HARCELÉE</p>
+<p class="mt-6 text-base sm:text-lg text-[#333333] max-w-2xl leading-relaxed">
+              Projet éducatif et citoyen : analyser le piège neurobiologique de la dépendance, mesurer les risques vitaux sur la santé et l'avenir, et affirmer le courage de demander de l'aide.
+            </p>
+</div>
+<!-- Editable Metadata Grid -->
+<div class="mt-10 pt-8 border-t border-[#D8D5CD] grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Élève(s)</p>
+<p class="text-sm sm:text-base font-bold text-[#121212] mt-1" id="display-student">Amin Youssef &amp; Youssef Harmouch</p>
+</div>
+<div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Professeur(e)</p>
+<p class="text-sm sm:text-base font-bold text-[#121212] mt-1" id="display-teacher">Prof. Karima Adaou</p>
+</div>
+<div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Classe / Niveau</p>
+<p class="text-sm sm:text-base font-bold text-[#121212] mt-1" id="display-class">2ème Année Collégiale / International</p>
+</div>
+<div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Matière</p>
+<p class="text-sm sm:text-base font-bold text-[#121212] mt-1">Français / Éducation à la Santé</p>
+</div>
+</div>
+</div>
+<!-- Right 4 Cols: Editorial Monochrome Silhouette Illustration -->
+<div class="lg:col-span-4 bg-[#EFECE6] p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+<div class="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.18em] text-[#6E5E50]">
+<span>Monographie N° 01</span>
+<span>5 Axes Clés</span>
+</div>
+<!-- Custom Editorial SVG Silhouette Artwork (Echoing Motion-Blur & Standing Firm) -->
+<div class="my-6 w-full max-w-[240px] aspect-[3/4] rounded-2xl bg-[#FFFFFF] border border-[#D8D5CD] p-5 flex flex-col items-center justify-between">
+<svg aria-label="Illustration éditoriale monochrome d'une silhouette affirmant son refus" class="w-full h-auto" fill="none" viewbox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+<!-- Motion-blur shadow silhouettes -->
+<g opacity="0.14">
+<circle cx="58" cy="54" fill="#121212" r="16"></circle>
+<path d="M36 168 L42 92 C42 82 74 82 74 92 L80 168 Z" fill="#121212"></path>
+</g>
+<g opacity="0.26">
+<circle cx="142" cy="54" fill="#8C7A6B" r="16"></circle>
+<path d="M120 168 L126 92 C126 82 158 82 158 92 L164 168 Z" fill="#8C7A6B"></path>
+</g>
+<!-- Central Focused Silhouette -->
+<circle cx="100" cy="50" fill="#121212" r="17"></circle>
+<path d="M75 170 L82 90 C82 79 118 79 118 90 L125 170 Z" fill="#121212"></path>
+<!-- Ground Horizon -->
+<line stroke="#121212" stroke-width="2" x1="20" x2="180" y1="170" y2="170"></line>
+<!-- Soundwave Breaking Silence -->
+<path d="M48 194 Q74 182 100 194 T152 194" stroke="#8C7A6B" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="pt-2 border-t border-[#D8D5CD] w-full">
+<p class="font-display text-xs uppercase tracking-[0.18em] text-[#121212]">Écoute • Respect • Solidarité</p>
+</div>
+</div>
+<a class="w-full py-3.5 px-5 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] font-display uppercase tracking-widest text-sm transition-colors flex items-center justify-center gap-2 no-print" href="#introduction">
+<span>Commencer l'Exposé</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- ===================================================================== -->
+<!-- 3. INTRODUCTION & PROBLÉMATIQUE                                       -->
+<!-- ===================================================================== -->
+<section class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto reveal-section" id="introduction">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left 7 Cols: Context & Thesis -->
+<div class="lg:col-span-7 space-y-5 text-[#222222] text-base sm:text-[17px]">
+<span class="inline-block px-3 py-1 rounded-md border border-[#121212] text-xs font-bold uppercase tracking-[0.18em]">
+          Introduction &amp; Problématique
+        </span>
+<h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212] leading-tight">Comprendre le vécu de la personne harcelée</h2>
+<p>Le harcèlement scolaire ne se résume pas à une dispute : il se caractérise généralement par des actes blessants répétés et un déséquilibre de pouvoir qui rend difficile la défense de la personne ciblée. Derrière les apparences, l’élève harcelé peut vivre de la peur, de la solitude et une grande difficulté à demander de l’aide.</p>
+<p>Dans le cadre du programme scolaire marocain, ce sujet permet de travailler l’argumentation, l’expression des émotions, le débat citoyen et les valeurs du vivre-ensemble : respect, dignité, écoute et solidarité.</p>
+<!-- Thesis Statement / Problématique -->
+<div class="p-6 sm:p-7 rounded-2xl bg-[#121212] text-[#F7F6F2] border-l-4 border-[#8C7A6B] editorial-card-soft">
+<p class="text-xs uppercase tracking-[0.22em] text-[#A69586] font-bold mb-2">Problématique de l'Exposé</p>
+<p class="text-lg sm:text-xl font-medium text-[#FFFFFF] leading-relaxed">« Que vit une personne harcelée à l’école, pourquoi lui est-il parfois difficile d’en parler et comment les témoins et les adultes peuvent-ils l’aider à retrouver un environnement sûr ? »</p>
+</div><p class="mt-4 p-4 rounded-xl bg-[#EFECE6] border border-[#D8D5CD] text-sm"><strong>À retenir : </strong>La personne harcelée n’est jamais responsable du harcèlement qu’elle subit. Elle mérite d’être écoutée, crue et protégée.</p>
+</div>
+<!-- Right 5 Cols: 5-Axis Roadmap Preview -->
+<div class="lg:col-span-5 rounded-2xl p-6 sm:p-7 editorial-card">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-[#D8D5CD]">
+<h3 class="font-display text-xl uppercase font-bold text-[#121212]">Plan en 5 axes</h3>
+<span class="text-xs font-bold text-[#6E5E50] uppercase tracking-wider">Cliquez pour accéder</span>
+</div>
+<div class="space-y-2.5">
+<button class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group" data-jump-axis="0" type="button">
+<span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">01</span>
+<div>
+<p class="font-display text-sm uppercase font-bold tracking-wide">1. COMPRENDRE LE HARCÈLEMENT</p>
+<p class="text-xs opacity-75">Définition, répétition et déséquilibre de pouvoir</p>
+</div>
+</button>
+<button class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group" data-jump-axis="1" type="button">
+<span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">02</span>
+<div>
+<p class="font-display text-sm uppercase font-bold tracking-wide">2. LES FORMES DE HARCÈLEMENT</p>
+<p class="text-xs opacity-75">Verbal, physique, social et cyberharcèlement</p>
+</div>
+</button>
+<button class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group" data-jump-axis="2" type="button">
+<span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">03</span>
+<div>
+<p class="font-display text-sm uppercase font-bold tracking-wide">3. LE VÉCU DE LA PERSONNE HARCELÉE</p>
+<p class="text-xs opacity-75">Émotions, isolement, confiance et scolarité</p>
+</div>
+</button>
+<button class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group" data-jump-axis="3" type="button">
+<span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">04</span>
+<div>
+<p class="font-display text-sm uppercase font-bold tracking-wide">4. LE RÔLE DES TÉMOINS</p>
+<p class="text-xs opacity-75">Ne pas encourager, soutenir et signaler à un adulte</p>
+</div>
+</button>
+<button class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group" data-jump-axis="4" type="button">
+<span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">05</span>
+<div>
+<p class="font-display text-sm uppercase font-bold tracking-wide">5. DEMANDER DE L’AIDE</p>
+<p class="text-xs opacity-75">Parler à un adulte de confiance et être accompagné</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================== -->
+<!-- 4. INTERACTIVE 5-AXIS PRESENTATION EXPLORER ("LES 5 AXES DU PROJET")  -->
+<!-- ===================================================================== -->
+<section class="py-16 sm:py-24 px-4 sm:px-6 bg-[#EFECE6] border-y border-[#D8D5CD] reveal-section" id="les-5-axes">
+<div class="max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div>
+<span class="inline-block px-3 py-1 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-2">
+            Explorateur Interactif des Diapositives
+          </span>
+<h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212]">Les 5 Axes du Projet</h2>
+<p class="text-[#333333] mt-2 max-w-2xl text-base sm:text-lg">
+            Utilisez les onglets, les boutons <strong>Précédent / Suivant</strong> ou les <strong>flèches du clavier (← →)</strong> pour parcourir chaque axe, ou consultez la synthèse intégrale ci-dessous.
+          </p>
+</div>
+<!-- Previous / Next Controls -->
+<div class="flex items-center gap-2 no-print">
+<button class="px-4 py-2.5 rounded-xl border border-[#121212] bg-[#FFFFFF] hover:bg-[#121212] hover:text-[#FFFFFF] text-xs font-bold uppercase tracking-wider transition-colors" id="btn-prev-axis" type="button">
+            ← Précédent
+          </button>
+<span class="px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#6E5E50]" id="axis-counter">
+            01 / 05
+          </span>
+<button class="px-4 py-2.5 rounded-xl border border-[#121212] bg-[#121212] text-[#FFFFFF] hover:bg-[#8C7A6B] hover:border-[#8C7A6B] text-xs font-bold uppercase tracking-wider transition-colors" id="btn-next-axis" type="button">
+            Suivant →
+          </button>
+</div>
+</div>
+<!-- Tabs 01 to 05 -->
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6 no-print" id="axis-tabs">
+<button class="axis-tab-btn active p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left" data-axis="0" type="button">
+<span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 01</span>
+<span class="font-display text-sm uppercase font-bold">Comprendre</span>
+</button>
+<button class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]" data-axis="1" type="button">
+<span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 02</span>
+<span class="font-display text-sm uppercase font-bold">Formes</span>
+</button>
+<button class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]" data-axis="2" type="button">
+<span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 03</span>
+<span class="font-display text-sm uppercase font-bold">Vécu</span>
+</button>
+<button class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]" data-axis="3" type="button">
+<span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 04</span>
+<span class="font-display text-sm uppercase font-bold">Témoins</span>
+</button>
+<button class="axis-tab-btn col-span-2 sm:col-span-1 p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]" data-axis="4" type="button">
+<span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 05</span>
+<span class="font-display text-sm uppercase font-bold">Aide</span>
+</button>
+</div>
+<!-- Featured Interactive Slide Stage -->
+<div class="rounded-2xl editorial-card overflow-hidden mb-14">
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<!-- Left 5 Cols: Monochrome Editorial SVG Visual -->
+<div class="lg:col-span-5 bg-[#121212] text-[#F7F6F2] p-7 sm:p-10 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-display text-5xl sm:text-6xl font-bold text-[#8C7A6B]" id="stage-num">01</span>
+<span class="px-3 py-1 rounded-md border border-white/20 text-[11px] uppercase tracking-widest text-[#D8CFC6]" id="stage-badge">Comprendre le vécu</span>
+</div>
+<div class="my-8 flex items-center justify-center" id="stage-svg">
+<!-- Dynamic Monochrome SVG Illustration -->
+</div>
+<div class="pt-4 border-t border-white/15">
+<p class="font-display uppercase tracking-wider text-sm sm:text-base text-[#FFFFFF]" id="stage-motto">« Derrière un élève silencieux, il peut y avoir une histoire que l’on ne connaît pas. »</p>
+</div>
+</div>
+<!-- Right 7 Cols: Exact Bullet Points + Pedagogical Explanation -->
+<div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#121212]" id="stage-title">1. COMPRENDRE LE HARCÈLEMENT</h3>
+<p class="mt-3 text-base text-[#333333] leading-relaxed" id="stage-explanation">Le harcèlement scolaire désigne des actes agressifs ou blessants qui se répètent dans le temps, avec un déséquilibre de pouvoir qui rend difficile la défense de la personne ciblée.</p>
+<!-- Exact PPTX Bullet Points -->
+<ul class="mt-6 space-y-3" id="stage-bullets">
+<!-- Populated dynamically by JS -->
+</ul>
+</div>
+<div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-xs sm:text-sm text-[#121212]">
+<strong class="uppercase tracking-wider text-[#6E5E50]">Synthèse pédagogique :</strong>
+<span id="stage-pedagogy">Comprendre la répétition et le déséquilibre de pouvoir permet de reconnaître le harcèlement et de ne pas le confondre avec un désaccord ponctuel.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. INTERACTIVE PEDAGOGICAL SIMULATORS ("ATELIERS INTERACTIFS")        -->
+<!-- ===================================================================== -->
+<section class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-14 reveal-section" id="ateliers-interactifs">
+<div>
+<span class="inline-block px-3 py-1 rounded-md border border-[#121212] text-xs font-bold uppercase tracking-[0.18em] mb-2">
+        Laboratoire Pédagogique
+      </span>
+<h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212]">
+        Ateliers Interactifs
+      </h2>
+<p class="text-[#333333] mt-2 max-w-2xl text-base sm:text-lg">Explorez des situations inspirées de la vie scolaire et découvrez des réactions qui peuvent protéger et soutenir une personne harcelée.</p>
+</div>Le parcours vécu face au harcèlement<div class="rounded-2xl p-6 sm:p-9 editorial-card">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#D8D5CD]">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-[#6E5E50]">Atelier 1 • Comprendre le vécu</span>
+<h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#121212] mt-1">Le parcours vécu face au harcèlement</h3>
+</div>
+<div class="flex flex-wrap gap-2" id="dopamine-steps">
+<button class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#121212] text-[#FFFFFF]" data-step="0" type="button">1. Les premiers actes</button>
+<button class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]" data-step="1" type="button">2. La répétition</button>
+<button class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]" data-step="2" type="button">3. Le sentiment d’isolement</button>
+<button class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]" data-step="3" type="button">4. Oser demander de l’aide</button>
+</div>
+</div>
+<div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-7 space-y-3">
+<span class="inline-block px-3 py-1 rounded-md bg-[#EFECE6] text-[#6E5E50] text-xs font-bold uppercase" id="dopamine-tag">Étape 1 / 4 • Les premiers actes</span>
+<h4 class="font-display text-2xl uppercase font-bold text-[#121212]" id="dopamine-title">1. Les premiers actes : quand les moqueries commencent</h4>
+<p class="text-sm sm:text-base text-[#333333] leading-relaxed" id="dopamine-desc">La personne ciblée peut d’abord essayer d’ignorer les remarques ou de faire comme si elles ne l’atteignaient pas. Les actes répétés peuvent progressivement rendre les moments à l’école difficiles. Chaque situation est différente : il faut écouter la personne sans supposer ce qu’elle ressent.</p>
+</div>
+<!-- Visual Gauges: illustrative teaching diagram, not measured data -->
+<div class="lg:col-span-5 bg-[#F7F6F2] p-5 rounded-xl border border-[#D8D5CD] space-y-4">
+<p class="text-xs text-[#6E5E50]">Repères visuels fictifs : ces jauges illustrent un parcours possible et ne représentent ni des statistiques ni une mesure de l’état d’une personne. Chaque situation est différente.</p>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase mb-1">
+<span>Sentiment d’isolement</span>
+<span id="gauge-dopamine-val">25%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+<div aria-label="Indicateur visuel fictif, non statistique" aria-valuemax="100" aria-valuemin="0" aria-valuenow="35" class="h-full bg-[#8C7A6B] transition-all duration-300" id="gauge-dopamine" role="progressbar" style="width: 25%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase mb-1">
+<span>Difficulté à en parler</span>
+<span id="gauge-tolerance-val">15%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+<div aria-label="Indicateur visuel fictif, non statistique" aria-valuemax="100" aria-valuemin="0" aria-valuenow="20" class="h-full bg-[#6E5E50] transition-all duration-300" id="gauge-tolerance" role="progressbar" style="width: 15%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase mb-1">
+<span>Soutien autour de soi</span>
+<span id="gauge-control-val">70%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+<div aria-label="Indicateur visuel fictif, non statistique" aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="h-full bg-[#121212] transition-all duration-300" id="gauge-control" role="progressbar" style="width: 70%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ATELIER 2 (Axes 2 & 3) + ATELIER 3 (Axe 4) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- ATELIER 2: Interactive Impact Explorer (Santé vs Vie Sociale) -->
+<div class="lg:col-span-5 bg-[#121212] text-[#F7F6F2] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-[#A69586]">Atelier 2 • Comprendre les conséquences</span>
+<h3 class="font-display text-2xl uppercase font-bold text-[#FFFFFF] mt-1 mb-4">Comprendre les conséquences</h3>
+<div class="grid grid-cols-2 gap-2 mb-6">
+<button class="impact-btn py-2.5 px-3 rounded-lg bg-[#FFFFFF] text-[#121212] text-xs font-bold uppercase tracking-wider text-center transition-colors" data-impact="sante" type="button">Émotions &amp; confiance en soi</button>
+<button class="impact-btn py-2.5 px-3 rounded-lg bg-[#1F1F1F] text-[#D8CFC6] border border-white/20 text-xs font-bold uppercase tracking-wider text-center transition-colors" data-impact="vie" type="button">Relations &amp; vie scolaire</button>
+</div>
+<div class="space-y-3" id="impact-cards-container">
+<!-- Populated by JS -->
+</div>
+</div>
+<p class="mt-5 pt-3 border-t border-white/15 text-xs text-[#A69586]">Basculez entre les deux volets pour découvrir différentes conséquences possibles du harcèlement.</p>
+</div>
+Comment réagir face au harcèlement ?
+<div class="lg:col-span-7 rounded-2xl p-6 sm:p-8 editorial-card flex flex-col justify-between">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-[#6E5E50]">Atelier 3 • Réagir avec solidarité</span>
+<h3 class="font-display text-2xl uppercase font-bold text-[#121212] mt-1 mb-2">Comment réagir face au harcèlement ?</h3>
+<p class="text-sm text-[#333333] mb-5">Choisissez une situation et découvrez une manière prudente et solidaire de réagir :</p>
+<div class="flex flex-wrap gap-2 mb-5">
+<button class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#121212] text-[#FFFFFF]" data-scenario="0" type="button">« Arrête, ce n’est qu’une blague ! »</button>
+<button class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]" data-scenario="1" type="button">« Ne reste pas avec lui, il est bizarre. »</button>
+<button class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]" data-scenario="2" type="button">« Si tu le racontes, tu vas empirer les choses. »</button>
+</div>
+<div class="p-5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] space-y-3">
+<p class="text-xs font-bold uppercase tracking-wider text-[#6E5E50]">Ce que la personne peut ressentir :<span class="text-[#121212]" id="scenario-trap">Peur de ne pas être crue</span>
+</p>
+<blockquote class="font-display text-lg sm:text-xl uppercase text-[#121212] leading-snug" id="scenario-reply">« Je te crois. Tu n’as pas à gérer ça seul·e. On peut en parler ensemble à un adulte de confiance. »</blockquote>
+<p class="text-xs sm:text-sm text-[#333333] pt-2 border-t border-[#D8D5CD]" id="scenario-action">Réaction solidaire : écouter sans juger, demander ce dont la personne a besoin et l’accompagner vers un adulte de confiance. Ne pas promettre le secret si sa sécurité est en jeu.</p>
+</div>
+</div>
+<div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[#6E5E50]">
+<span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">Ne pas rire, relayer ou encourager</span>
+<span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">Écouter et soutenir sans juger</span>
+<span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">Prévenir un adulte de confiance</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================== -->
+<!-- 6. BILAN, CONCLUSION & DÉBAT EN CLASSE                                -->
+<!-- ===================================================================== -->
+<section class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-14 reveal-section" id="bilan-debat">
+Changer de regard
+<div class="rounded-2xl p-7 sm:p-10 editorial-card">
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6E5E50]">Changer de regard</span>
+<h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#121212] mt-1 mb-4">
+        Ce que Cet Exposé Nous Apprend
+      </h2>
+<div class="space-y-4 text-[#222222] text-base sm:text-[17px] leading-relaxed">
+<p>Préparer ce projet autour du thème<strong>« BRISER LE SILENCE : LE HARCÈLEMENT SCOLAIRE »</strong>nous a permis de comprendre que le harcèlement peut profondément affecter le quotidien d’un élève. La personne harcelée n’est jamais responsable des actes qu’elle subit : elle mérite d’être écoutée, respectée et protégée.</p>
+<p>En tant qu’élèves, nous avons un rôle essentiel : ne pas rire ni participer, ne pas partager les humiliations, soutenir la personne ciblée sans la mettre davantage en danger et prévenir un adulte de confiance. Être témoin ne signifie pas devoir régler seul la situation.</p>
+</div>
+</div>
+<!-- Conclusion & Moroccan Youth Support Guidance -->
+<div>
+<span class="inline-block px-3 py-1 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-2">Conclusion &amp; pistes d’accompagnement</span>
+<h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212] mb-5">
+        Conclusion
+      </h2>
+<div class="bg-[#121212] text-[#F7F6F2] rounded-2xl p-7 sm:p-10 editorial-card-soft space-y-6">
+<p class="text-base sm:text-lg leading-relaxed">Le harcèlement peut fragiliser la confiance, les relations et le bien-être d’un élève. Mais il n’est pas une fatalité : l’écoute, la protection, le soutien des témoins et l’intervention des adultes peuvent aider à faire cesser les actes et à reconstruire un climat scolaire respectueux.</p>
+<!-- Highlighted Motto Banner -->
+<div class="p-5 sm:p-6 rounded-xl bg-[#1E1E1E] border-l-4 border-[#8C7A6B]">
+<p class="font-display text-xl sm:text-3xl font-bold uppercase tracking-wide text-[#FFFFFF]">TU AS LE DROIT D’ÊTRE ÉCOUTÉ·E ET PROTÉGÉ·E</p>
+</div>
+<!-- Moroccan Youth Support Guidance -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-sm">
+<div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+<p class="font-display uppercase text-[#A69586] font-bold mb-1">1. Un adulte de confiance</p>
+<p class="text-[#D8CFC6] text-xs leading-relaxed">Parler à un parent, un enseignant, un membre de la direction ou un conseiller de confiance. Décrire les faits avec des exemples précis peut aider l’adulte à agir.</p>
+</div>
+<div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+<p class="font-display uppercase text-[#A69586] font-bold mb-1">2. L’équipe éducative</p>
+<p class="text-[#D8CFC6] text-xs leading-relaxed">L’établissement peut écouter les élèves concernés, recueillir les informations et mettre en place des mesures pour assurer leur sécurité et suivre la situation.</p>
+</div>
+<div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+<p class="font-display uppercase text-[#A69586] font-bold mb-1">3. Un professionnel de santé</p>
+<p class="text-[#D8CFC6] text-xs leading-relaxed">Si le harcèlement affecte fortement le bien-être, un médecin ou un psychologue peut apporter une écoute et un accompagnement adaptés.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Classroom Discussion & Live Questions Board -->
+<div class="space-y-8">
+<div>
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6E5E50]">Soutenance Orale &amp; Échanges</span>
+<h3 class="font-display text-3xl font-bold uppercase text-[#121212] mt-1">Questions de réflexion en classe</h3>
+<p class="text-sm sm:text-base text-[#333333] mt-1">Cliquez sur chaque question pour afficher une piste de réponse pour votre présentation orale.</p>
+</div>
+<!-- 3 Expandable Discussion Questions -->
+<div class="space-y-3.5">
+<div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+<button aria-expanded="false" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors" type="button">
+<div class="flex items-center gap-3.5">
+<span class="font-display text-lg font-bold text-[#8C7A6B]">Q1</span>
+<p class="font-bold text-[#121212] text-sm sm:text-base">Comment reconnaître le harcèlement et le distinguer d’un conflit ponctuel ?</p>
+</div>
+<span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+</button>
+<div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+<p><strong>Piste pour l'oral :</strong>Le harcèlement se caractérise généralement par des actes blessants répétés et un déséquilibre de pouvoir. Un conflit ponctuel oppose plutôt des personnes qui peuvent se défendre de manière relativement égale. Dans le doute, il faut en parler à un adulte.</p>
+</div>
+</div>
+<div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+<button aria-expanded="false" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors" type="button">
+<div class="flex items-center gap-3.5">
+<span class="font-display text-lg font-bold text-[#8C7A6B]">Q2</span>
+<p class="font-bold text-[#121212] text-sm sm:text-base">Que peut faire un témoin sans aggraver la situation ?</p>
+</div>
+<span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+</button>
+<div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+<p><strong>Piste pour l'oral :</strong>Un témoin peut éviter de rire ou de relayer les contenus humiliants, montrer à la personne qu’elle n’est pas seule et prévenir un adulte. Il ne faut pas se mettre en danger ni organiser une confrontation violente.</p>
+</div>
+</div>
+<div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+<button aria-expanded="false" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors" type="button">
+<div class="flex items-center gap-3.5">
+<span class="font-display text-lg font-bold text-[#8C7A6B]">Q3</span>
+<p class="font-bold text-[#121212] text-sm sm:text-base">Pourquoi une personne harcelée peut-elle avoir du mal à en parler ?</p>
+</div>
+<span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+</button>
+<div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+<p><strong>Piste pour l'oral :</strong>La personne peut craindre les représailles, avoir honte, penser qu’on ne la croira pas ou vouloir que la situation cesse sans attirer l’attention. Il faut l’écouter sans la juger et lui proposer l’aide d’un adulte de confiance.</p>
+</div>
+</div>
+</div>
+<!-- Live Interactive "Notes & Questions de la Classe" Board -->
+<div class="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#D8D5CD] no-print">
+<div class="flex items-center justify-between gap-2 mb-4">
+<div>
+<h4 class="font-display text-xl uppercase font-bold text-[#121212]">Notes &amp; Questions de la Classe</h4>
+<p class="text-xs sm:text-sm text-[#333333]">Ajoutez les questions de vos camarades ou les remarques de votre professeur pendant la présentation.</p>
+</div>
+<span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212] text-xs font-bold" id="notes-count">1 note</span>
+</div>
+<form class="flex flex-col sm:flex-row gap-2.5 mb-5" id="class-note-form">
+<label class="sr-only" for="class-note-input">Question ou remarque de la classe</label>
+<input class="flex-1 px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="class-note-input" placeholder="Écrire une question ou remarque de la classe..." required="" type="text"/>
+<button class="px-5 py-3 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] font-display uppercase tracking-wider text-sm transition-colors shrink-0" type="submit">
+            + Ajouter
+          </button>
+</form>
+<ul class="space-y-2.5" id="class-notes-list">
+<li class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm">
+<span class="text-[#121212]"><strong>Question exemple :</strong>Comment aider un camarade sans le mettre davantage en difficulté ?</span>
+<button class="delete-note-btn text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212] shrink-0" type="button">Supprimer</button>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#121212] text-[#A69586] py-8 px-4 text-center text-xs border-t border-white/10">
+<p class="font-display text-base uppercase tracking-widest text-[#FFFFFF]">BRISER LE SILENCE : LE HARCÈLEMENT SCOLAIRE</p>
+<p class="mt-1">COMPRENDRE LE VÉCU DE LA PERSONNE HARCELÉE • Exposé scolaire</p>
+</footer>
+<!-- ===================================================================== -->
+<!-- 7. CUSTOMIZE COVER PAGE MODAL ("PERSONNALISER")                       -->
+<!-- ===================================================================== -->
+<div aria-hidden="true" aria-labelledby="customize-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#121212]/80 backdrop-blur-sm p-4" id="customize-modal" role="dialog">
+<div class="bg-[#FFFFFF] text-[#121212] w-full max-w-lg rounded-2xl border border-[#121212] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+<div class="px-6 py-4 bg-[#121212] text-[#FFFFFF] flex items-center justify-between">
+<div>
+<p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586] font-bold">Page de Garde</p>
+<h3 class="font-display text-xl uppercase font-bold" id="customize-modal-title">Personnaliser l’Exposé</h3>
+</div>
+<button aria-label="Fermer la fenêtre de personnalisation" class="p-1.5 rounded-lg hover:bg-white/10 text-[#F7F6F2]" id="btn-close-customize" type="button">
+          ✕
+        </button>
+</div>
+<form class="p-6 space-y-3.5 overflow-y-auto" id="customize-form">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-title">Titre Principal</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-title" type="text" value="BRISER LE SILENCE"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-subtitle">Sous-titre</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-subtitle" type="text" value="LE HARCÈLEMENT SCOLAIRE : DU POINT DE VUE DE LA PERSONNE HARCELÉE"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-student">Élève(s)</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-student" type="text" value="Amin Youssef &amp; Youssef Harmouch"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-teacher">Professeur(e)</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-teacher" type="text" value="Prof. Karima Adaou"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-class">Classe / Niveau</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-class" type="text" value="2ème Année Collégiale / International"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-year">Année Scolaire</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-year" type="text" value="2026–2027"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1" for="input-school">Établissement</label>
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" id="input-school" type="text" value="Établissement à préciser — Tanger"/>
+</div>
+<div class="pt-3 flex items-center justify-between gap-2 border-t border-[#D8D5CD]">
+<button class="text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212]" id="btn-reset-customize" type="button">
+            Réinitialiser
+          </button>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-xl bg-[#EFECE6] text-xs font-bold uppercase" id="btn-cancel-customize" type="button">
+              Annuler
+            </button>
+<button class="px-5 py-2.5 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider" type="submit">
+              Enregistrer
+            </button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 8. SELF-CONTAINED JAVASCRIPT (SANDBOX-SAFE & VERIFIED)                -->
+<!-- ===================================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_KEY = 'expose_briser_silence_harcelement_v2';
+      const $ = (id) => document.getElementById(id);
+      const setText = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+      let previousFocus = null;
+
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+      function safeRemoveStorage(key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      // -------------------------------------------------------------------
+      // 1. CLASSROOM MODE & PRINT BUTTON
+      // -------------------------------------------------------------------
+      const btnClassroom = document.getElementById('btn-classroom-mode');
+      const classroomLabel = document.getElementById('classroom-mode-label');
+      if (btnClassroom) {
+        btnClassroom.addEventListener('click', function () {
+          const isClassroom = document.documentElement.classList.toggle('classroom-mode');
+          btnClassroom.classList.toggle('bg-[#8C7A6B]', isClassroom);
+          if (classroomLabel) {
+            classroomLabel.textContent = isClassroom ? 'Mode Normal' : 'Mode Classe';
+          }
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 2. CUSTOMIZE MODAL ("PERSONNALISER")
+      // -------------------------------------------------------------------
+      const modal = document.getElementById('customize-modal');
+      const btnOpen = document.getElementById('btn-open-customize');
+      const btnClose = document.getElementById('btn-close-customize');
+      const btnCancel = document.getElementById('btn-cancel-customize');
+      const btnReset = document.getElementById('btn-reset-customize');
+      const customizeForm = document.getElementById('customize-form');
+
+      function openModal() {
+        if (!modal) return;
+        previousFocus = document.activeElement;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+        const firstField = modal.querySelector('input, button, [tabindex="0"]');
+        if (firstField) firstField.focus();
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+          const focusable = Array.from(modal.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled && el.offsetParent !== null);
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      const coverFields = {
+        title: ['display-title', 'nav-project-title', 'input-title'],
+        subtitle: ['display-subtitle', 'input-subtitle'],
+        student: ['display-student', 'input-student'],
+        teacher: ['display-teacher', 'input-teacher'],
+        classLevel: ['display-class', 'input-class'],
+        year: ['display-year', 'input-year'],
+        school: ['display-school', 'input-school']
+      };
+      function applyCoverData(data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+        Object.entries(coverFields).forEach(([key, targets]) => {
+          if (typeof data[key] !== 'string') return;
+          targets.forEach(id => {
+            const el = $(id);
+            if (!el) return;
+            if ('value' in el) el.value = data[key];
+            else el.textContent = data[key];
+          });
+        });
+      }
+
+      if (btnOpen) btnOpen.addEventListener('click', openModal);
+      if (btnClose) btnClose.addEventListener('click', closeModal);
+      if (btnCancel) btnCancel.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      if (customizeForm) {
+        customizeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const payload = {
+            title: $('input-title')?.value.trim() || '',
+            subtitle: $('input-subtitle')?.value.trim() || '',
+            student: $('input-student')?.value.trim() || '',
+            teacher: $('input-teacher')?.value.trim() || '',
+            classLevel: $('input-class')?.value.trim() || '',
+            year: $('input-year')?.value.trim() || '',
+            school: $('input-school')?.value.trim() || ''
+          };
+          applyCoverData(payload);
+          safeSetStorage(STORAGE_KEY, JSON.stringify(payload));
+          closeModal();
+        });
+      }
+
+      if (btnReset) {
+        btnReset.addEventListener('click', function () {
+          safeRemoveStorage(STORAGE_KEY);
+          window.location.reload();
+        });
+      }
+
+      const savedSettings = safeGetStorage(STORAGE_KEY);
+      if (savedSettings) {
+        try { applyCoverData(JSON.parse(savedSettings)); } catch (e) {}
+      }
+
+      // -------------------------------------------------------------------
+      // 3. INTERACTIVE 5-AXIS PRESENTATION EXPLORER (EXACT PPTX TEXT)
+      // -------------------------------------------------------------------
+      const axesSlides = [
+        { num:'01', badge:'Comprendre le harcèlement', title:'1. COMPRENDRE LE HARCÈLEMENT', explanation:'Le harcèlement scolaire désigne des actes agressifs ou blessants qui se répètent dans le temps, avec un déséquilibre de pouvoir qui rend difficile la défense de la personne ciblée.', motto:'« Ce n’est jamais la faute de la personne qui subit le harcèlement. »', pedagogy:'Un conflit ponctuel et un harcèlement ne sont pas exactement la même chose. La répétition et le déséquilibre de pouvoir sont des repères importants.', bullets:[{main:'Des actes qui se répètent',detail:'Moqueries, insultes, menaces, gestes agressifs, mise à l’écart ou humiliations en ligne peuvent se répéter.'},{main:'Un déséquilibre de pouvoir',detail:'La personne ciblée peut avoir du mal à se défendre seule, par exemple face à un groupe ou à une personne qui exerce une pression.'},{main:'Une responsabilité qui appartient aux auteurs',detail:'La personne harcelée n’est pas responsable des actes qu’elle subit. Elle a droit au respect et à la protection.'}], svg:'<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><circle cx="90" cy="45" r="18" stroke="#FFFFFF" stroke-width="3"/><path d="M55 118 C58 80 72 70 90 70 C108 70 122 80 125 118" stroke="#8C7A6B" stroke-width="3"/><path d="M28 35 L45 35 M135 35 L152 35 M35 25 L45 35 L35 45 M145 25 L135 35 L145 45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>' },
+        { num:'02', badge:'Les formes', title:'2. LES FORMES DE HARCÈLEMENT', explanation:'Le harcèlement peut prendre plusieurs formes. Il peut se dérouler dans la cour, en classe, sur le chemin de l’école ou à travers les outils numériques.', motto:'« Les mots, les gestes et les messages peuvent tous blesser. »', pedagogy:'Les formes peuvent se combiner : une personne peut être insultée en classe puis humiliée dans un groupe de discussion.', bullets:[{main:'Harcèlement verbal',detail:'Insultes, surnoms humiliants, moqueries répétées ou menaces.'},{main:'Harcèlement physique et relationnel',detail:'Bousculades, gestes agressifs, exclusion organisée, rumeurs ou mise à l’écart.'},{main:'Cyberharcèlement',detail:'Messages blessants répétés, diffusion d’humiliations, faux comptes ou exclusion en ligne. Ne pas partager ces contenus.'}], svg:'<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><path d="M28 30 H112 Q124 30 124 42 V78 Q124 90 112 90 H70 L48 108 V90 H40 Q28 90 28 78 Z" stroke="#FFFFFF" stroke-width="3"/><path d="M86 65 H145 Q154 65 154 75 V104 Q154 113 145 113 H130 L115 126 V113 H86" stroke="#8C7A6B" stroke-width="3"/><circle cx="52" cy="60" r="3" fill="#FFFFFF"/><circle cx="74" cy="60" r="3" fill="#FFFFFF"/><circle cx="96" cy="60" r="3" fill="#FFFFFF"/></svg>' },
+        { num:'03', badge:'Le vécu de la personne', title:'3. LE VÉCU DE LA PERSONNE HARCELÉE', explanation:'Chaque personne réagit différemment. Elle peut ressentir de la peur, de la tristesse, de la colère, de la honte ou de la solitude. Certaines n’en parlent pas immédiatement.', motto:'« Derrière un élève silencieux, il peut y avoir une histoire que l’on ne connaît pas. »', pedagogy:'Il faut écouter sans minimiser, sans blâmer et sans exiger que la personne raconte tout devant les autres.', bullets:[{main:'Les émotions',detail:'La personne peut se sentir inquiète, triste, en colère, honteuse ou constamment sur ses gardes.'},{main:'La confiance et les relations',detail:'Elle peut perdre confiance en elle, éviter certains lieux ou avoir du mal à faire confiance aux autres.'},{main:'La vie scolaire',detail:'La concentration, la participation, l’assiduité et le sentiment de sécurité à l’école peuvent être affectés.'}], svg:'<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><path d="M90 18 C58 18 34 40 34 68 C34 98 58 120 90 120 C122 120 146 98 146 68 C146 40 122 18 90 18Z" stroke="#FFFFFF" stroke-width="3"/><path d="M62 62 Q72 52 82 62 M98 62 Q108 52 118 62" stroke="#8C7A6B" stroke-width="3" stroke-linecap="round"/><path d="M68 88 Q90 72 112 88" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg>' },
+        { num:'04', badge:'Le rôle des témoins', title:'4. LE RÔLE DES TÉMOINS', explanation:'Les témoins peuvent contribuer à briser le silence. Ils n’ont pas à affronter seuls les auteurs : ils peuvent soutenir la personne ciblée et demander l’aide d’un adulte.', motto:'« Ne pas participer, c’est déjà refuser d’encourager le harcèlement. »', pedagogy:'La sécurité passe avant la confrontation. Il vaut mieux éviter les gestes de représailles et signaler les faits à un adulte de confiance.', bullets:[{main:'Ne pas encourager',detail:'Ne pas rire, applaudir, filmer ou partager des contenus humiliants.'},{main:'Montrer son soutien',detail:'Dire calmement à la personne qu’elle n’est pas seule, l’écouter et lui demander ce qui pourrait l’aider.'},{main:'Alerter un adulte',detail:'Prévenir un parent, un enseignant ou un membre de la direction, même si la personne a peur d’en parler.'}], svg:'<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><circle cx="58" cy="48" r="16" stroke="#FFFFFF" stroke-width="3"/><circle cx="122" cy="48" r="16" stroke="#8C7A6B" stroke-width="3"/><path d="M25 116 C28 82 42 72 58 72 C74 72 88 82 91 116 M89 116 C92 82 106 72 122 72 C138 72 152 82 155 116" stroke="#FFFFFF" stroke-width="3"/><path d="M75 37 L90 22 L105 37" stroke="#8C7A6B" stroke-width="3" stroke-linecap="round"/></svg>' },
+        { num:'05', badge:'Demander de l’aide', title:'5. DEMANDER DE L’AIDE', explanation:'Parler à un adulte de confiance est une étape importante. La personne harcelée n’a pas à résoudre seule la situation : les adultes et l’établissement ont un rôle de protection et d’accompagnement.', motto:'« Demander de l’aide n’est pas dénoncer : c’est chercher à être protégé. »', pedagogy:'Écouter, prendre les faits au sérieux, protéger contre les représailles et assurer un suivi sont des étapes essentielles.', bullets:[{main:'Choisir un adulte de confiance',detail:'Un parent, un enseignant, un membre de la direction ou un autre adulte fiable.'},{main:'Expliquer les faits',detail:'Dire ce qui se passe, où et quand, et montrer les messages si cela peut être fait sans les diffuser davantage.'},{main:'Ne pas rester seul',detail:'Si le premier adulte ne comprend pas, en parler à un autre. En cas de danger immédiat, demander tout de suite l’aide d’un adulte.'}], svg:'<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><path d="M90 20 C55 20 32 48 32 78 C32 103 55 120 90 128 C125 120 148 103 148 78 C148 48 125 20 90 20Z" stroke="#FFFFFF" stroke-width="3"/><path d="M60 74 L82 96 L122 52" stroke="#8C7A6B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
+      ];
+
+      let currentAxisIndex = 0;
+
+      function renderAxisSlide(index) {
+        currentAxisIndex = (index + axesSlides.length) % axesSlides.length;
+        const slide = axesSlides[currentAxisIndex];
+
+        if (!$('stage-num') || !$('stage-bullets')) return;
+        setText('stage-num', slide.num);
+        setText('stage-badge', slide.badge);
+        setText('stage-title', slide.title);
+        setText('stage-explanation', slide.explanation);
+        setText('stage-motto', slide.motto);
+        setText('stage-pedagogy', slide.pedagogy);
+        const stageSvg = $('stage-svg');
+        if (stageSvg) stageSvg.innerHTML = slide.svg; // Static SVG templates defined in this file.
+        setText('axis-counter', slide.num + ' / 05');
+
+        const bulletsContainer = $('stage-bullets');
+        if (bulletsContainer) {
+          bulletsContainer.replaceChildren();
+          slide.bullets.forEach(function (b) {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]';
+            const marker = document.createElement('span');
+            marker.className = 'w-6 h-6 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+            marker.textContent = '•';
+            const content = document.createElement('div');
+            const heading = document.createElement('strong');
+            heading.className = 'text-[#121212] block text-sm sm:text-base';
+            heading.textContent = b.main;
+            const detail = document.createElement('span');
+            detail.className = 'text-xs sm:text-sm text-[#444444]';
+            detail.textContent = b.detail;
+            content.append(heading, detail);
+            li.append(marker, content);
+            bulletsContainer.appendChild(li);
+          });
+        }
+
+        document.querySelectorAll('.axis-tab-btn').forEach(function (tab, idx) {
+          tab.classList.toggle('active', idx === currentAxisIndex);
+          tab.setAttribute('aria-selected', idx === currentAxisIndex ? 'true' : 'false');
+          tab.setAttribute('tabindex', idx === currentAxisIndex ? '0' : '-1');
+        });
+      }
+
+      document.querySelectorAll('.axis-tab-btn').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderAxisSlide(parseInt(tab.getAttribute('data-axis'), 10));
+        });
+      });
+
+      document.querySelectorAll('.jump-axis-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.getAttribute('data-jump-axis'), 10);
+          renderAxisSlide(idx);
+          const target = document.getElementById('les-5-axes');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      if ($('btn-prev-axis')) $('btn-prev-axis').addEventListener('click', function () {
+        renderAxisSlide(currentAxisIndex - 1);
+      });
+      if ($('btn-next-axis')) $('btn-next-axis').addEventListener('click', function () {
+        renderAxisSlide(currentAxisIndex + 1);
+      });
+
+      // Keyboard Left / Right arrow support when not typing in an input
+      document.addEventListener('keydown', function (e) {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') renderAxisSlide(currentAxisIndex + 1);
+        if (e.key === 'ArrowLeft') renderAxisSlide(currentAxisIndex - 1);
+      });
+
+      renderAxisSlide(0);
+
+      // -------------------------------------------------------------------
+      // 4. ATELIER 1: CYCLE DE LA DOPAMINE & ACCOUTUMANCE
+      // -------------------------------------------------------------------
+      const dopamineData = [
+        { tag:'Étape 1 / 4 • Les premiers actes', title:'1. Les premiers actes : quand les moqueries commencent', desc:'La personne ciblée peut d’abord essayer d’ignorer les remarques ou de faire comme si elles ne l’atteignaient pas. Il faut prendre au sérieux les actes blessants, même lorsqu’ils sont présentés comme des plaisanteries.', dopamine:'25%', tolerance:'15%', control:'70%' },
+        { tag:'Étape 2 / 4 • La répétition', title:'2. Quand les actes se répètent', desc:'Les mêmes comportements peuvent revenir et rendre certains moments de la journée difficiles. La personne peut commencer à éviter des lieux, des groupes ou des activités. Chaque situation est différente.', dopamine:'45%', tolerance:'35%', control:'50%' },
+        { tag:'Étape 3 / 4 • Le sentiment d’isolement', title:'3. Quand il devient difficile d’en parler', desc:'La peur des représailles, la honte ou la crainte de ne pas être crue peuvent empêcher la personne de demander de l’aide. Il est important de l’écouter sans la juger et de ne pas la presser.', dopamine:'70%', tolerance:'75%', control:'30%' },
+        { tag:'Étape 4 / 4 • Oser demander de l’aide', title:'4. Trouver du soutien et être protégé', desc:'Un adulte de confiance peut écouter, recueillir les faits et organiser une réponse adaptée. Le retour au sentiment de sécurité peut demander du temps et un suivi. La personne n’a pas à gérer cela seule.', dopamine:'30%', tolerance:'25%', control:'85%' }
+      ];
+
+      document.querySelectorAll('.dopamine-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const stepIdx = parseInt(btn.getAttribute('data-step'), 10);
+          const item = dopamineData[stepIdx];
+          if (!item) return;
+
+          document.querySelectorAll('.dopamine-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#121212]', active);
+            b.classList.toggle('text-[#FFFFFF]', active);
+            b.classList.toggle('bg-[#F7F6F2]', !active);
+            b.classList.toggle('text-[#121212]', !active);
+          });
+
+          document.getElementById('dopamine-tag').textContent = item.tag;
+          document.getElementById('dopamine-title').textContent = item.title;
+          document.getElementById('dopamine-desc').textContent = item.desc;
+          [['dopamine', item.dopamine], ['tolerance', item.tolerance], ['control', item.control]].forEach(function ([name, value]) {
+            const bar = $('gauge-' + name);
+            const label = $('gauge-' + name + '-val');
+            const numericValue = Math.max(0, Math.min(100, parseInt(value, 10) || 0));
+            if (bar) {
+              bar.style.width = numericValue + '%';
+              bar.setAttribute('aria-valuenow', String(numericValue));
+            }
+            if (label) label.textContent = numericValue + '%';
+          });
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 5. ATELIER 2: EXPLORATEUR D'IMPACT (SANTÉ VS VIE SOCIALE)
+      // -------------------------------------------------------------------
+      const impactData = {
+        sante: [
+          { title:'PEUR ET ANXIÉTÉ', detail:'La personne peut appréhender certains moments de la journée, se sentir en insécurité ou rester sur ses gardes.' },
+          { title:'TRISTESSE ET PERTE DE CONFIANCE', detail:'Les humiliations répétées peuvent affecter l’estime de soi. Les réactions varient d’une personne à l’autre.' },
+          { title:'DIFFICULTÉ À EN PARLER', detail:'La honte, la peur des représailles ou la crainte de ne pas être crue peuvent retarder la demande d’aide.' }
+        ],
+        vie: [
+          { title:'ISOLEMENT ET MISE À L’ÉCART', detail:'La personne peut se sentir exclue, éviter les groupes ou perdre le sentiment d’appartenir à la classe.' },
+          { title:'CONCENTRATION ET SCOLARITÉ', detail:'Le stress peut rendre plus difficile la concentration, la participation ou l’envie de venir à l’école.' },
+          { title:'RELATIONS ET CONFIANCE', detail:'Les liens avec les camarades peuvent être fragilisés. Un soutien respectueux peut aider à rompre l’isolement.' }
+        ]
+      };
+
+      function renderImpactCards(mode) {
+        const list = impactData[mode] || impactData.sante;
+        const container = $('impact-cards-container');
+        if (!container) return;
+        container.replaceChildren();
+        list.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-[#1D1D1D] border border-white/15';
+          const heading = document.createElement('h4');
+          heading.className = 'font-display text-base uppercase font-bold text-[#FFFFFF] mb-1';
+          heading.textContent = item.title;
+          const detail = document.createElement('p');
+          detail.className = 'text-xs sm:text-sm text-[#D8CFC6] leading-relaxed';
+          detail.textContent = item.detail;
+          card.append(heading, detail);
+          container.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.impact-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-impact');
+          document.querySelectorAll('.impact-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#FFFFFF]', active);
+            b.classList.toggle('text-[#121212]', active);
+            b.classList.toggle('bg-[#1F1F1F]', !active);
+            b.classList.toggle('text-[#D8CFC6]', !active);
+          });
+          renderImpactCards(mode);
+        });
+      });
+
+      renderImpactCards('sante');
+
+      // -------------------------------------------------------------------
+      // 6. ATELIER 3: SAVOIR DIRE NON FACE À LA PRESSION
+      // -------------------------------------------------------------------
+      const scenariosData = [
+        { trap:'La personne peut craindre que les autres ne prennent pas la situation au sérieux.', reply:'« Je te crois. Ce que tu vis mérite d’être pris au sérieux. Tu n’as pas à gérer ça seul·e. »', action:'Réflexe solidaire : écouter sans minimiser et proposer d’aller ensemble parler à un adulte de confiance.' },
+        { trap:'La mise à l’écart peut faire croire à la personne qu’elle n’a personne sur qui compter.', reply:'« Tu peux rester avec nous. Tu n’as pas à changer qui tu es pour être accepté·e. »', action:'Réflexe solidaire : inclure la personne dans les activités sans l’exposer ni attirer l’attention sur elle contre son gré.' },
+        { trap:'La peur des représailles peut rendre la demande d’aide particulièrement difficile.', reply:'« On peut en parler à un adulte de confiance. Je peux t’accompagner si tu le souhaites. »', action:'Réflexe solidaire : prévenir un adulte fiable. Ne pas promettre de garder le secret si la sécurité de quelqu’un est menacée.' }
+      ];
+
+      document.querySelectorAll('.scenario-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.getAttribute('data-scenario'), 10);
+          const item = scenariosData[idx];
+          if (!item) return;
+
+          document.querySelectorAll('.scenario-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#121212]', active);
+            b.classList.toggle('text-[#FFFFFF]', active);
+            b.classList.toggle('bg-[#F7F6F2]', !active);
+            b.classList.toggle('text-[#121212]', !active);
+          });
+
+          setText('scenario-trap', item.trap);
+          setText('scenario-reply', item.reply);
+          setText('scenario-action', item.action);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 7. DEBATE ACCORDION & LIVE CLASS NOTES BOARD
+      // -------------------------------------------------------------------
+      document.querySelectorAll('.debate-toggle').forEach(function (btn, index) {
+        const answer = btn.parentElement.querySelector('.debate-answer');
+        if (answer) {
+          if (!answer.id) answer.id = 'debate-answer-' + (index + 1);
+          btn.setAttribute('aria-controls', answer.id);
+        }
+        btn.addEventListener('click', function () {
+          const answer = btn.parentElement.querySelector('.debate-answer');
+          const icon = btn.querySelector('.debate-icon');
+          const isHidden = answer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+          if (answer.id) btn.setAttribute('aria-controls', answer.id);
+          if (icon) icon.textContent = isHidden ? 'Piste de réponse ↓' : 'Masquer ↑';
+        });
+      });
+
+      const noteForm = document.getElementById('class-note-form');
+      const noteInput = document.getElementById('class-note-input');
+      const notesList = document.getElementById('class-notes-list');
+      const notesCount = document.getElementById('notes-count');
+
+      function updateNotesCounter() {
+        if (!notesList || !notesCount) return;
+        const count = notesList.querySelectorAll('li').length;
+        notesCount.textContent = count + (count > 1 ? ' notes' : ' note');
+      }
+
+      if (noteForm && noteInput && notesList) {
+        noteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = noteInput.value.trim();
+          if (!text) return;
+
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm';
+
+          const span = document.createElement('span');
+          span.className = 'text-[#121212]';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Question en classe : ';
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(text));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-note-btn text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212] shrink-0';
+          delBtn.textContent = 'Supprimer';
+
+          li.appendChild(span);
+          li.appendChild(delBtn);
+          notesList.appendChild(li);
+
+          noteInput.value = '';
+          updateNotesCounter();
+        });
+
+        notesList.addEventListener('click', function (e) {
+          if (e.target && e.target.classList.contains('delete-note-btn')) {
+            const li = e.target.closest('li');
+            if (li) {
+              li.remove();
+              updateNotesCounter();
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 8. SUBTLE SCROLL REVEAL ANIMATION (WITH SAFETY FALLBACK)
+      // -------------------------------------------------------------------
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              entry.target.classList.remove('reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal-section').forEach(function (sec) {
+          sec.classList.add('reveal-pending');
+          observer.observe(sec);
+        });
+      } else {
+        document.querySelectorAll('.reveal-section').forEach(sec => sec.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
